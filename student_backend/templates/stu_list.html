@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List Page</title>
+</head>
+<body>
+    <h1>Student List Page</h1>
+    <a href="register">Add student</a>
+    <table border="3">
+        <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Email</th>
+        <th>Year</th>
+        <th>Department</th>
+        <th>Marks</th>
+        <th>Actions</th>
+    </tr>
+        {% for data in students%}
+        <tr>
+            <td>{{data.name}}</td>
+            <td>{{data.roll_no}}</td>
+            <td>{{data.email}}</td>
+            <td>{{data.year}}</td>
+            <td>{{data.department}}</td>
+            <td>{{data.marks}}</td>
+            <td><a href="{% url 'update' data.id %}">Edit</a>
+                <a href="{% url 'delete' data.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    </form>
+</body>
+</html>
